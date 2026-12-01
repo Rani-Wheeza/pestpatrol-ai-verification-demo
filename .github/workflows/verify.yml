@@ -1,0 +1,44 @@
+# Layered verification pipeline for AI-generated code.
+# Every layer runs (if: always()) so you can see WHICH layers catch WHICH problems.
+# The job still fails - and blocks the merge - if any layer fails.
+name: Verify AI-generated code
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # SonarQube Cloud needs the full history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install -r requirements-dev.txt
+
+      - name: "Layer 2 - Lint (Ruff)"
+        run: ruff check src tests
+
+      - name: "Layer 3 - Security scan (Bandit)"
+        if: always()
+        run: bandit -r src
+
+      - name: "Layer 4 - Unit tests (pytest)"
+        if: always()
+        run: pytest -v --cov=src --cov-report=xml
+
+      - name: "Layer 5 - SonarQube Cloud quality gate"
+        if: ${{ always() && env.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v5
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
