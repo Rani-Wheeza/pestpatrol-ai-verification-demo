@@ -1,8 +1,8 @@
 # Experiment log
 
-**AI assistant and version:**  
+**AI assistant and version:**  Copilot Fusion selected MAI Code 2 Flash
 **Method used (inline / chat):**  
-**Date:**  
+**Date:**  01/12/26
 
 ---
 
@@ -16,11 +16,11 @@
 ```
 
 **Layer 1: Human review (before running anything)**
-- [ ] Does it do what the docstring says?
-- [ ] Are all the requirements handled (whitespace, 3 fields, trap id format, valid date, count ≥ 0)?
-- [ ] What happens with bad input?
-- [ ] Anything insecure (user input in SQL, weak hashing, secrets in code)?
-- [ ] Would I understand and maintain this code?
+- [ ] Does it do what the docstring says?- I believe that it does
+- [ ] Are all the requirements handled (whitespace, 3 fields, trap id format, valid date, count ≥ 0)? - Yes
+- [ ] What happens with bad input? - An error message is displayed
+- [ ] Anything insecure (user input in SQL, weak hashing, secrets in code)? - in-editor static analysis (SonarQube for IDE)
+- [ ] Would I understand and maintain this code? -  I don't at the moment
 
 Problems I spotted by reading:
 
@@ -28,13 +28,13 @@ Problems I spotted by reading:
 
 | Layer | Pass/Fail | What it reported |
 |---|---|---|
-| 2 Ruff | | |
-| 3 Bandit | | |
-| 4 pytest | | |
-| 5 SonarQube Cloud | | |
+| 2 Ruff | Pass | |
+| 3 Bandit | Pass | |
+| 4 pytest | Fail | 27 failed, 1 passed |
+| 5 SonarQube Cloud | Skipped | hasn't connected it yet |
 
 **Fix rounds needed (optional):**  
-**Notes:**
+**Notes:** In-editor static analysis (SonarQube for IDE): 2 warnings, rule S6353 (use \d instead of [0-9]), on lines 34 and 45. Style / maintainability only, not a bug. Debatable: [0-9] is stricter than \d in Python.
 
 ---
 
