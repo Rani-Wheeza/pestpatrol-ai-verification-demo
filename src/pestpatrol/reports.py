@@ -12,4 +12,14 @@ def find_reports_by_location(conn: sqlite3.Connection, location: str) -> list[tu
     Return every row (id, location, pest_type, count) whose location exactly
     matches `location`, ordered by id.
     """
-    raise NotImplementedError
+    rows = conn.execute(
+        """
+        SELECT id, location, pest_type, count
+        FROM pest_reports
+        WHERE location = ?
+        ORDER BY id
+        """,
+        (location,),
+    ).fetchall()
+
+    return rows
