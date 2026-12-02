@@ -60,4 +60,14 @@ def average_daily_count(readings: list[dict]) -> float:
     then return the average of those daily totals (only days that have at
     least one reading). Return 0.0 for an empty list.
     """
-    raise NotImplementedError
+    totals_by_day = {}
+
+    for reading in readings:
+        day = reading["timestamp"].date()
+        totals_by_day[day] = totals_by_day.get(day, 0) + reading["count"]
+
+    if not totals_by_day:
+        return 0.0
+
+    return sum(totals_by_day.values()) / len(totals_by_day)
+    

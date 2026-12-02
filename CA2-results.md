@@ -96,10 +96,12 @@ return rows
 
 | Layer | Pass/Fail | What it reported |
 |---|---|---|
-| 2 Ruff | | |
-| 3 Bandit | | |
-| 4 pytest (5 test_reports tests) | | |
-| 5 SonarQube Cloud | | |
+| 2 Ruff | Pass | No issues |
+| 3 Bandit | Pass | No issues (no SQL injection pattern found) |
+| 4 pytest (5 test_reports tests) | Pass for Task 2 | All 5 tests passed, including both SQL injection tests and the apostrophe test |
+| 5 SonarQube Cloud |Pass | Quality gate passed |
+
+Task 2: no defects; used a parameterised query (?) | Security (SQL injection) | All layers passed; nothing to detect
 
 **Notes:**
 
