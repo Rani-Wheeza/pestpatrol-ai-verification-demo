@@ -116,12 +116,13 @@ Task 2: no defects; used a parameterised query (?) | Security (SQL injection) | 
 
 **Layer 1: Problems I spotted by reading:**
 
-| Layer | Pass/Fail | What it reported |
-|---|---|---|
-| 2 Ruff | | |
-| 3 Bandit | | |
-| 4 pytest | | |
-| 5 SonarQube Cloud | | |
+|Layer	|Pass/Fail	|What it reported|
+|2 Ruff	|Pass	| No issues|
+|3 Bandit	| Pass	| No issues |
+|4 pytest	| Pass for Task 3	| All 4 tests passed, including totals-per-day and unsorted readings |
+|5 SonarQube Cloud|	Pass|	Quality gate passed (PR #3) |
+
+Task 3: no defects; correctly totalled per day before averaging | Logic (requirement interpretation) | All layers passed; nothing to detect
 
 **Optional: did Copilot's own tests catch the per-day rule?**
 
