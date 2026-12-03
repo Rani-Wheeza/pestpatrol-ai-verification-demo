@@ -38,7 +38,7 @@ jobs:
 
       - name: "Layer 5 - SonarQube Cloud quality gate"
         if: ${{ always() && env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v6
         with:
           args: >
             -Dsonar.qualitygate.wait=true
