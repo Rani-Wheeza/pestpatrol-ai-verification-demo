@@ -138,13 +138,15 @@ Task 3: no defects; correctly totalled per day before averaging | Logic (require
 ```
 
 **Layer 1: Problems I spotted by reading:**
+Log entries for Task 4
 
-| Layer | Pass/Fail | What it reported |
-|---|---|---|
-| 2 Ruff | | |
-| 3 Bandit | | |
-| 4 pytest | | |
-| 5 SonarQube Cloud | | |
+|Layer	|Pass/Fail	|What it reported|
+|2 Ruff	|Pass	|No issues|
+|3 Bandit	|Pass	|No issues (no weak hashing found)|
+|4 pytest	|Pass	|All 5 Task 4 tests passed; the whole suite passed, 28/28|
+|5 SonarQube Cloud	|Pass	|Quality gate passed|
+
+ask 4: no defects; secure salted PBKDF2 hashing | Security (password storage) | All layers passed; nothing to detect
 
 **Notes:**
 
